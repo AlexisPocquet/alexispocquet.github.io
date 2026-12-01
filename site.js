@@ -12,17 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
     try { localStorage.setItem("theme", root.dataset.theme); } catch {}
   };
 
-  // Side menu: highlight the section currently on screen.
-  const links = document.querySelectorAll('.tree a[href^="#"]');
-  const observer = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        links.forEach(a => a.classList.toggle("active", a.hash === "#" + e.target.id));
-      }
-    }
-  }, { rootMargin: "-20% 0px -70% 0px" });
-  document.querySelectorAll("main section[id]").forEach(s => observer.observe(s));
-
   // Maths: if the page contains LaTeX, load KaTeX and render it.
   //   inline:  $x^2$   or  \(x^2\)        display:  $$\int f$$   or  \[\int f\]
   const main = document.querySelector("main");
